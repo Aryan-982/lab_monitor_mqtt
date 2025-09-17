@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Lab View</title>
+	<link rel="stylesheet" href="/styles.css?v=2">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<h1>Labs</h1>
+			<ul id="labList" class="lab-list">
+				<!-- Labs will be loaded dynamically by app.js -->
+			</ul>
+		</aside>
+		<div class="content">
+			<header class="topbar">
+				<h2 id="labTitle">Lab</h2>
+			</header>
+			<main>
+				<section id="labOverview" class="card">
+					<div class="card-header"><h3>Lab Overview</h3><div id="labAvg" class="stats"></div></div>
+					<div class="charts-grid">
+						<div class="chart-card">
+							<div class="chart-header"><div class="chart-title">CPU Usage</div></div>
+							<canvas id="labCpu" class="chart-canvas"></canvas>
+						</div>
+						<div class="chart-card">
+							<div class="chart-header"><div class="chart-title">Memory Usage</div></div>
+							<canvas id="labMem" class="chart-canvas"></canvas>
+						</div>
+						<div class="chart-card">
+							<div class="chart-header"><div class="chart-title">Disk Throughput</div></div>
+							<canvas id="labDisk" class="chart-canvas"></canvas>
+						</div>
+						<div class="chart-card">
+							<div class="chart-header"><div class="chart-title">Network Throughput</div></div>
+							<canvas id="labNet" class="chart-canvas"></canvas>
+						</div>
+					</div>
+				</section>
+				<section>
+					<h2>PCs</h2>
+					<div id="pcGrid" class="pc-grid"></div>
+				</section>
+				<section id="pcStats" class="card" style="display:none;">
+					<div class="card-header"><h3 id="pcTitle">PC</h3><div id="pcAvg" class="stats"></div></div>
+					<div class="charts-grid">
+						<div class="chart-card">
+							<div class="chart-header"><div class="chart-title">CPU Usage</div></div>
+							<canvas id="pcCpu" class="chart-canvas"></canvas>
+						</div>
+						<div class="chart-card">
+							<div class="chart-header"><div class="chart-title">Memory Usage</div></div>
+							<canvas id="pcMem" class="chart-canvas"></canvas>
+						</div>
+						<div class="chart-card">
+							<div class="chart-header"><div class="chart-title">Disk Throughput</div></div>
+							<canvas id="pcDisk" class="chart-canvas"></canvas>
+						</div>
+						<div class="chart-card">
+							<div class="chart-header"><div class="chart-title">Network Throughput</div></div>
+							<canvas id="pcNet" class="chart-canvas"></canvas>
+						</div>
+					</div>
+				</section>
+			</main>
+		</div>
+	</div>
+	<script src="/lab.js?v=2"></script>
+</body>
+</html>
+
+
