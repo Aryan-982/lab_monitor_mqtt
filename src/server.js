@@ -2,8 +2,7 @@ require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
-const { connectToDatabase, Metric } = require('./db');
-const { startAgent } = require('./agent');
+const { connectToDatabase, Metric } = require('./file_db');
 
 const PORT = Number(process.env.PORT || 8080);
 
@@ -14,7 +13,7 @@ async function main() {
 	
 	// Configure security headers
 	app.use((req, res, next) => {
-		res.setHeader('Content-Security-Policy', "default-src 'self' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://cdn.jsdelivr.net");
+		res.setHeader('Content-Security-Policy', "default-src 'self' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src-elem 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://cdn.jsdelivr.net");
 		next();
 	});
 
@@ -77,6 +76,8 @@ async function main() {
 			memUsedPercent: avg(docs.map(d=>d.memUsedPercent)),
 			diskUsedPercent: avg(docs.map(d=>d.diskUsedPercent)),
 			netUsedPercent: avg(docs.map(d=>d.netUsedPercent)),
+			netKBps: avg(docs.map(d=>d.netKBps || 0)),
+			uptimeSeconds: docs[0].uptimeSeconds || 0,
 		});
 	});
 
@@ -121,15 +122,14 @@ async function main() {
 			memUsedPercent: avg(docs.map(d=>d.memUsedPercent)),
 			diskUsedPercent: avg(docs.map(d=>d.diskUsedPercent)),
 			netUsedPercent: avg(docs.map(d=>d.netUsedPercent)),
+			netKBps: avg(docs.map(d=>d.netKBps || 0)),
+			uptimeSeconds: docs[0].uptimeSeconds || 0,
 		});
 	});
 
 	app.listen(PORT, () => {
 		console.log(`Server listening on http://localhost:${PORT}`);
 	});
-
-	// Start the local agent in the same process
-	startAgent();
 }
 
 main().catch((err) => {
